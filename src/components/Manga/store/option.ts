@@ -138,7 +138,7 @@ export type Option = {
     /** 是否启用翻译 */
     enabled: boolean;
     /** 翻译器 */
-    provider: 'manga-image-translator' | 'cotrans';
+    provider: 'manga-image-translator' | 'cotrans' | 'local';
     /** 忽略缓存强制重试 */
     forceRetry: boolean;
     /** 只下载完成翻译的图片 */

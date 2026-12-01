@@ -184,6 +184,89 @@
   background-color: transparent;
 }
 
+/* 扩展引擎：状态值放右侧，过长时省略而不是把左侧名称挤成竖排 */
+.LocalEngineStatus {
+  overflow: hidden;
+  flex: 0 0 auto;
+
+  max-width: 60%;
+
+  font-size: 0.9em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.LocalEngineStatus[data-state='missing'],
+.LocalEngineStatus[data-state='need-auth'] {
+  color: var(--error-color, #e06c75);
+}
+
+/* 扩展引擎的操作行：「重新检测」「安装扩展」右对齐，窄面板时换行而不是溢出 */
+.LocalEngineActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em 1em;
+  justify-content: flex-end;
+
+  margin-top: 0.5em;
+
+  font-size: 0.9em;
+}
+
+/* 操作项：按钮和链接用同一套字色与下划线（要压过 .root a 的次要色） */
+.LocalEngineActions .LocalEngineAction {
+  cursor: pointer;
+
+  padding: 0;
+  border: none;
+
+  font: inherit;
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  white-space: nowrap;
+
+  background-color: transparent;
+}
+
+.LocalEngineActions .LocalEngineAction:visited,
+.LocalEngineActions .LocalEngineAction:hover {
+  color: var(--text);
+}
+
+.LocalEngineActions .LocalEngineAction:disabled {
+  cursor: progress;
+  opacity: 0.6;
+}
+
+/* 扩展引擎的说明文字：单独一行，按面板宽度换行 */
+.LocalEngineHint {
+  margin: 0.6em 0 0;
+
+  font-size: 0.85em;
+  line-height: 1.5;
+  color: var(--text);
+  overflow-wrap: anywhere;
+
+  opacity: 0.6;
+}
+
+/* 扩展引擎那一行：名称保持单行，窄面板时先把状态文字省略掉，别把名称挤断 */
+.LocalEngineItem {
+  gap: 1em;
+}
+
+.LocalEngineItem .SettingsItemName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.LocalEngineItem .SettingsItemName + * {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
 /* 选择器设置项 */
 .SettingsItemSelect {
   cursor: pointer;
