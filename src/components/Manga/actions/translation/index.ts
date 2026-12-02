@@ -6,11 +6,13 @@ import { type Option } from '../../store/option';
 import { activeImgIndex, activePage, imgList } from '../memo';
 import { type TranslationTask } from './TranslationTask';
 import { Cotrans } from './translator/Cotrans';
+import { Local } from './translator/Local';
 import { MIT } from './translator/MangaImageTranslator';
 
 export { updateMitTranslators } from './translator/MangaImageTranslator';
 export { cotransSettings } from './translator/Cotrans/settings';
 export { mitSettings } from './translator/MangaImageTranslator/settings';
+export { localSettings } from './translator/Local/settings';
 
 /** 判断当前翻译器是否允许批量翻译 */
 export const allowBatchTranslation = () =>
@@ -24,6 +26,7 @@ const taskRegistry: Partial<
 > = {
   'manga-image-translator': MIT,
   cotrans: Cotrans,
+  local: Local,
 };
 
 const setMessage = (url: string, message: string) =>

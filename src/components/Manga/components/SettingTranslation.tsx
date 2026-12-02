@@ -11,6 +11,7 @@ import {
   imgList,
   isTranslatingAll,
   isTranslatingToEnd,
+  localSettings,
   mitSettings,
   setImgTranslationEnbale,
   translateAll,
@@ -74,6 +75,7 @@ const TranslateRange: Component = () => {
 const settingsMap = {
   'manga-image-translator': mitSettings,
   cotrans: cotransSettings,
+  local: localSettings,
 } satisfies Partial<Record<Option['translation']['provider'], Component>>;
 
 export const SettingTranslation = () => (
@@ -86,6 +88,7 @@ export const SettingTranslation = () => (
         options={[
           ['manga-image-translator', 'Manga Image Translator'],
           ['cotrans', 'Cotrans'],
+          ['local', t('setting.translation.options.local_engine')],
         ]}
         {...bindOption('provider')}
       />
