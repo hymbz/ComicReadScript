@@ -25,7 +25,18 @@ export const transforms = {
       ],
     };
 
-    return [createMetaHeader(metaData), importCode, code].join('\n');
+    // Cloudflare 验证页沿用原网址，需要在公共加载器启动前退出。
+    return `${createMetaHeader(metaData)}
+(() => {
+  if (
+    (location.hostname === '18comic.vip' || location.hostname === '18comic.org') &&
+    (document.title.includes('Just a moment') ||
+      document.querySelector('script[src*="/cdn-cgi/challenge-platform/"], #challenge-stage, #cf-stage'))
+  ) return;
+
+${importCode}
+${code}
+})();`;
   },
 
   dev: (code) =>
