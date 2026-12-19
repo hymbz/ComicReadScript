@@ -428,12 +428,7 @@ export const defaultSettingList: () => SettingList = () => [
           step={1}
           onChange={(val) => {
             if (!Number.isNaN(val))
-              setState(
-                'option',
-                'autoScroll',
-                'interval',
-                Math.max(1, val) * 1000,
-              );
+              setOption('autoScroll', 'interval', Math.max(1, val) * 1000);
           }}
           value={store.option.autoScroll.interval / 1000}
         />
@@ -444,7 +439,7 @@ export const defaultSettingList: () => SettingList = () => [
           step={20}
           onChange={(val) => {
             if (!Number.isNaN(val))
-              setState('option', 'autoScroll', 'distance', Math.max(1, val));
+              setOption('autoScroll', 'distance', Math.max(1, val));
           }}
           value={store.option.autoScroll.distance}
         />
@@ -511,13 +506,14 @@ export const defaultSettingList: () => SettingList = () => [
           maxLength={4}
           suffix="px"
           step={1}
-          onChange={(val) =>
+          onChange={(val) => {
+            if (Number.isNaN(val)) return;
             setOption(
               'imgRecognition',
               'keepMargin',
               Math.max(0, Math.round(val)),
-            )
-          }
+            );
+          }}
           value={store.option.imgRecognition.keepMargin}
         />
         <Show when={!store.isMobile}>
