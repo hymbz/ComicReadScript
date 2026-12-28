@@ -1,4 +1,4 @@
-import { type SetupOptions, request, setup } from 'core';
+import { type SetupOptions, setup } from 'core';
 import { querySelector, t } from 'helper';
 
 (() => {
@@ -16,10 +16,7 @@ import { querySelector, t } from 'helper';
   // 阅读器有多种类型，网址始终是 photos-<类型>-aid-<id> 的格式
   // <类型> 仅影响阅读器，不影响资源的加载
 
-  const match = /\/photos-(?<type>slist|slide|list)-aid-(?<id>\d+)/u.exec(
-    location.pathname,
-  )?.groups;
-  if (!match?.type || !match?.id) return;
+  if (!/\/photos-(?:slist|slide|list)-aid-\d+/u.test(location.pathname)) return;
 
   const getImgList: SetupOptions['getImgList'] | undefined =
     unsafeWindow.imglist
@@ -29,19 +26,14 @@ import { querySelector, t } from 'helper';
               ({ caption }) => caption !== '喜歡紳士漫畫的同學請加入收藏哦！',
             )
             .map(({ url }) => url)
-      : async () => {
-          const res = await request<string>(
-            `/photos-item-aid-${match.id}.html`,
-          );
-          const data = /\.initData\((?<data>\{.+\})\);/u.exec(res.responseText)
-            ?.groups.data;
-          if (!data) throw new Error(t('site.changed_load_failed'));
-          // 数据里有尾逗号，删掉后才能用 JSON.parse 解析
-          return (
-            JSON.parse(data.replaceAll(/,\s*(?=[\]}])/gu, '')) as {
-              page_url: string[];
-            }
-          ).page_url.map((url) => url.replace(/^http:\/\//u, 'https://'));
+      : () => {
+          // 接口只给前几张的明文地址，其余由网站阅读器解密
+          const imgList = unsafeWindow.reader?.getState?.().urls as
+            | string[]
+            | undefined;
+          if (!imgList?.every(Boolean))
+            throw new Error(t('site.changed_load_failed'));
+          return imgList;
         };
 
   setup({ name: 'wnacg', getImgList });
